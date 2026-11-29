@@ -1,0 +1,589 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.45cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Bhattacharyya-Volatility Laplacian Decompositions, Harmonic-Risk Duality, Universal Factor-of-2 Le Cam Sandwiches, and Exact Chernoff Tensorization Exponents for chi^2 Strong Data-Processing Inequalities},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\BC}{\mathrm{BC}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\LC}{\mathrm{LC}}
+\newcommand{\BSC}{\mathrm{BSC}}
+\newcommand{\BEC}{\mathrm{BEC}}
+\newcommand{\BAC}{\mathrm{BAC}}
+\newcommand{\calL}{\mathcal{L}}
+
+\title{\textbf{Bhattacharyya--Volatility Laplacian Decompositions, Harmonic-Risk Duality, Universal Factor-of-2 Le Cam Sandwiches, and Exact Chernoff Tensorization Exponents for $\chi^2$ Strong Data-Processing Inequalities}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{November 29, 2026}
+
+\setlength{\emergencystretch}{1.8em}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $K \in \R_{\ge 0}^{m \times n}$ be a finite discrete Markov channel ($m, n \ge 2$) and let $\eta_{\chi^2}(q, K)$ and $\eta_{\chi^2}(K) := \sup_{q \in \Delta_m} \eta_{\chi^2}(q, K)$ denote its prior-dependent and global Pearson $\chi^2$ strong data-processing inequality (SDPI) contraction coefficients. We develop a unified spectral, convex-analytic, and information-geometric framework governing both the full singular spectrum of $K$ at fixed priors and the global multi-input and tensor-power contraction behavior of $K$.
+
+First, for every full-support prior $q \in \Delta_m^+$ with output marginal $r = qK$ and symmetrized forward--backward Gram operator $G(q, K) := D_q^{1/2} K D_r^{-1} K^\top D_q^{1/2}$, we prove an exact positive-semidefinite Laplacian splitting
+\[
+I_m - G(q, K) \;=\; \widetilde{\calL}_{\BC}(q) \;+\; \widetilde{\calL}_{\mathrm{Var}}(q) \;\succeq\; \widetilde{\calL}_{\BC}(q) \;\succeq\; \calL_{\BC}(q) \;\succeq\; 0,
+\]
+where $\widetilde{\calL}_{\BC}(q)$ carries support-normalized Bhattacharyya edge affinities $\widetilde{B}_{ik}(q) := \BC(K_i, K_k)^2 / r(S_{ik})$ ($S_{ik} := \supp(K_i)\cap\supp(K_k)$) and $\widetilde{\calL}_{\mathrm{Var}}(q)$ carries conditional posterior-volatility edge weights $V_{ik}(q) := r(S_{ik})\Var_{Y \sim r(\cdot \mid S_{ik})}(\sqrt{K_{iY}K_{kY}}/r_Y) \ge 0$. This yields all-eigenvalue Weyl contraction bounds $\sigma_r^2(q, K) \le 1 - \lambda_r(\widetilde{\calL}_{\BC}(q))$, exact zero-volatility rigidity for every single-overlap channel ($|S_{ik}| \le 1$, including graph-incidence channels and nearest-neighbor lazy cycle walks $W_m$ where Dobrushin's coefficient $\eta_{\TV}(W_m)=1$ is trivial while $\widetilde{\calL}_{\BC}(u)$ recovers the exact gap $\sin^2(\pi/m)$ and improves unnormalized $\calL_{\BC}(u)$ by a factor of $m$), and a support-normalized Fourier--Bhattacharyya inequality on arbitrary finite abelian groups $\Gamma$.
+
+Second, for any binary-input channel $K = \binom{p}{q}$, we establish the exact Bayesian harmonic-risk identity $1 - \eta_{\chi^2}(y; p, q) = H_{p,q}(y) := \sum_{j \in S} p_j q_j / ((1-y)p_j + y q_j)$, express its derivatives in closed form via posterior-risk covariance $H'_{p,q}(y) = -\Cov_{r_y}(\Pi, \Pi(1-\Pi))/(y^2(1-y)^2)$, classify the minimizer into an exact four-regime (flat $\BEC$ plus three non-degenerate phase) trichotomy governed by the support-restricted Pearson discrepancies $(\Delta_0, \Delta_1)$, and prove that global Bhattacharyya saturation $\eta_{\chi^2}(p, q) = 1 - \BC(p, q)^2$ holds if and only if $(p, q)$ belongs to exactly three canonical classes: trivial/disjoint pairs, generalized Z-channels, or full-support two-ratio channels isomorphic to $2 \times 2$ binary asymmetric channels.
+
+Third, combining a self-contained five-line polytope-vertex proof of binary-input reduction $\eta_{\chi^2}(K) = \max_{i<k}\eta_{\chi^2}(K_i, K_k)$ (Cohen--Kemperman--Zb\u{a}ganu; Ordentlich--Polyanskiy) with harmonic-risk duality, we establish the universal two-sided sandwich
+\begin{align*}
+\max_{i<k} H^2(K_i, K_k) &\;\le\; \max_{i<k} \LC(K_i, K_k) \;\le\; \eta_{\chi^2}(K) \\
+&\;\le\; \min\!\bigl\{\eta_{\TV}(K),\, 1 - \BC_{\min}(K)^2\bigr\} \;\le\; 2\max_{i<k} H^2(K_i, K_k),
+\end{align*}
+proving that the closed-form symmetric Le Cam divergence $\LC_{\max}(K)$ approximates $\eta_{\chi^2}(K)$ universally within a sharp factor of $2$ (attained asymptotically by Z-channels $Z_\epsilon$ as $\epsilon \to 0^+$ with ratio $2 - \epsilon$, and equal to $1$ on every exchange-symmetric binary channel).
+
+Fourth, we resolve the dichotomy on $d$-fold tensor powers $K^{\otimes d}$: while fixed product priors remain dimension-free ($\eta_{\chi^2}(q^{\otimes d}, K^{\otimes d}) = \eta_{\chi^2}(q, K)$), an elementary Chebyshev-tilted proof establishes the uniform finite-$d$ two-sided sandwich $\frac{1}{2}\exp(-d C_{\max}(K) - \sqrt{2 d V_{\max}(K)}) \le 1 - \eta_{\chi^2}(K^{\otimes d}) \le \exp(-d C_{\max}(K))$ governed by the exact pairwise Chernoff information $C_{\max}(K)$, and for $\BSC(p)^{\otimes d}$ we derive the exact parity-resolved hyperbolic-secant lattice prefactor law $1 - \eta_{\chi^2}(\BSC(p)^{\otimes d}) \sim \sqrt{2/(\pi d)}\, S_{\mathrm{par}(d)}(\alpha)\, e^{-d C(p)}$. All theorems are verified computationally to machine precision via an open-source reproducibility suite.
+\end{abstract}
+
+\noindent\textbf{Keywords:} strong data-processing inequalities, $\chi^2$-contraction coefficient, Bhattacharyya affinity, graph Laplacian, Le Cam divergence, Chernoff information, Markov channels.
+
+\section{Introduction}
+\label{sec:intro}
+
+Strong data-processing inequalities (SDPIs) quantify the strict loss of statistical distinguishability induced by a noisy Markov channel $K \in \R_{\ge 0}^{m \times n}$ ($\sum_{j=1}^n K_{ij} = 1$ for all $i \in [m] := \{1, \dots, m\}$). Given a convex function $f : (0, \infty) \to \R$ with $f(1) = 0$ and the associated Csisz\'ar $f$-divergence $D_f(p \,\|\, q)$, the prior-dependent and global contraction coefficients are
+\[
+\eta_f(q, K) := \sup_{\substack{p \in \Delta_m \setminus \{q\} \\ \supp(p) \subseteq \supp(q)}} \frac{D_f(pK \,\|\, qK)}{D_f(p \,\|\, q)},
+\qquad
+\eta_f(K) := \sup_{q \in \Delta_m} \eta_f(q, K),
+\]
+where $\Delta_m := \{q \in \R_{\ge 0}^m : \sum_{i=1}^m q_i = 1\}$ is the input probability simplex and $\Delta_m^+ := \{q \in \Delta_m : q_i > 0 \ \forall i\}$. Among all $f$-divergences, the Pearson $\chi^2$-divergence $\chi^2(p \,\|\, q) := \sum_i (p_i - q_i)^2 / q_i$ occupies a uniquely central position \cite{AhlswedeGacs1976,CohenKempermanZbaganu1998,Raginsky2016,PolyanskiyWu2017}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item It equals the squared Hirschfeld--Gebelein--R\'enyi (HGR) maximal correlation $\rho_m(X; Y)^2 = \sigma_2(D_q^{1/2} K D_{qK}^{-1/2})^2$ at every prior $q$ \cite{Anantharam2013,MakurPolyanskiy2018}, bridging information theory with spectral graph theory and reversible Markov chains.
+\item It universalizes lower and upper bounds across $f$-divergences: for every twice-differentiable strictly convex $f$ with $f''(1) > 0$, $\eta_{\chi^2}(q, K) \le \eta_f(q, K) \le \eta_{\TV}(K)$, where $\eta_{\TV}(K) := \max_{i < k} \TV(K_i, K_k)$ is Dobrushin's ergodicity coefficient \cite{Dobrushin1956,PolyanskiyWu2017}.
+\item As conjectured by Cohen, Kemperman, and Zb\u{a}ganu \cite{CohenKempermanZbaganu1998} and resolved in full generality by Ordentlich and Polyanskiy \cite{OrdentlichPolyanskiy2022}, the global contraction coefficient $\eta_{\chi^2}(K)$ reduces to binary-input subchannels, whereas the local spectral contraction $\eta_{\chi^2}(q, K)$ at a fixed prior $q$ is genuinely multi-input and sensitive to the global connectivity of the channel's overlap graph.
+\end{enumerate}
+
+Despite this mature foundation, four fundamental structural questions have remained fragmented across spectral Markov theory, binary hypothesis testing, and $f$-divergence geometry:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Exact spectral decomposition beyond Dobrushin.} When a multi-input channel $K$ is sparse or local—for example, a nearest-neighbor channel on a cycle where distant input rows have disjoint supports—Dobrushin's coefficient satisfies $\eta_{\TV}(K) = 1$ and pairwise minimum-overlap bounds vanish identically. Can $I_m - G(q, K)$ be decomposed \emph{exactly} into an explicit Bhattacharyya graph Laplacian plus a positive-semidefinite remainder that captures full-spectrum contraction even when $\eta_{\TV}(K) = 1$?
+\item \textbf{Exact geometry and saturation rigidity of binary-input SDPIs.} While the closed-form identity $\eta_{\chi^2}(\BAC(a,b)) = (\sqrt{a(1-b)} - \sqrt{b(1-a)})^2 = 1 - \BC^2$ is classical for $2 \times 2$ channels \cite{AhlswedeGacs1976,PolyanskiyWu2017}, what governs the optimal prior $y^* \in [0, 1]$ for arbitrary $2 \times n$ channels, when does $y^*$ collapse to a boundary $0^+$ or $1^-$, and which channels \emph{exact-saturate} the Bhattacharyya ceiling $1 - \BC(p, q)^2$?
+\item \textbf{Closed-form universal approximation of $\eta_{\chi^2}(K)$.} Computing $\eta_{\chi^2}(K)$ requires optimizing over priors $q \in \Delta_m$. Does a single elementary, closed-form symmetric divergence approximate $\eta_{\chi^2}(K)$ within a small universal constant across \emph{all} discrete Markov channels, and what is the sharp worst-case constant?
+\item \textbf{Tensor-power amplification vs.\ product-prior invariance.} While $\eta_{\chi^2}(q^{\otimes d}, K^{\otimes d}) = \eta_{\chi^2}(q, K)$ is dimension-free for product priors, allowing correlated priors on $K^{\otimes d}$ drives $\eta_{\chi^2}(K^{\otimes d}) \to 1$. What is the exact finite-$d$ exponential rate and sub-exponential prefactor governing $1 - \eta_{\chi^2}(K^{\otimes d})$?
+\end{enumerate}
+
+\subsection*{Summary of Main Results}
+This paper resolves all four questions through four tightly coupled theorems:
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \textbf{Theorem~\ref{thm:laplacian} (Exact Support-Normalized Bhattacharyya--Volatility Laplacian Decomposition):} For every $K \in \R_{\ge 0}^{m \times n}$ and $q \in \Delta_m^+$, $I_m - G(q, K) = \widetilde{\calL}_{\BC}(q) + \widetilde{\calL}_{\mathrm{Var}}(q) \succeq \widetilde{\calL}_{\BC}(q) \succeq \calL_{\BC}(q) \succeq 0$. This yields full-spectrum Weyl bounds $\sigma_r^2(q, K) \le 1 - \lambda_r(\widetilde{\calL}_{\BC}(q))$, exact trace-contraction bounds, zero-volatility rigidity for every single-overlap channel ($|S_{ik}| \le 1$, recovering the exact spectrum $\sin^2(\pi t/m)$ of the lazy cycle $W_m$ with a factor-$m$ gain over $\calL_{\BC}(u)$), and a support-normalized Fourier--Bhattacharyya inequality on every finite abelian group $\Gamma$.
+\item \textbf{Theorem~\ref{thm:binary} (Binary-Input Harmonic-Risk Duality, Four-Regime Trichotomy, and Saturation Rigidity):} For every binary-input channel $K = \binom{p}{q}$, $1 - \eta_{\chi^2}(y; p, q) = H_{p,q}(y) = \E_{r_y}[\Pi(1-\Pi)]/(y(1-y))$ is convex with $H'_{p,q}(y) = -\Cov_{r_y}(\Pi, \Pi(1-\Pi))/(y^2(1-y)^2)$, admits an exact classification into the flat $\BEC$ regime plus Phases~I--III via $(\Delta_0, \Delta_1)$, and saturates $\eta_{\chi^2}(p, q) = 1 - \BC(p, q)^2$ if and only if $(p, q)$ is trivial/disjoint, a generalized Z-channel, or a full-support two-ratio channel isomorphic to $\BAC(a, b)$.
+\item \textbf{Theorem~\ref{thm:sandwich} (Polytope-Vertex Binary Reduction and Universal Factor-of-2 Le Cam Sandwich):} Pairing a self-contained five-line polytope-vertex proof of $\eta_{\chi^2}(K) = \max_{i<k}\eta_{\chi^2}(K_i, K_k)$ with Theorem~\ref{thm:binary}, we prove $H^2_{\max}(K) \le \LC_{\max}(K) \le \eta_{\chi^2}(K) \le \min\{\eta_{\TV}(K), 1 - \BC_{\min}(K)^2\} \le 2 H^2_{\max}(K)$, yielding the universally sharp factor-of-2 approximation $1 \le \eta_{\chi^2}(K)/\LC_{\max}(K) \le 2$ (saturated by $Z_\epsilon$ as $\epsilon \to 0^+$, and exact equality $\eta_{\chi^2} = \LC$ for every exchange-symmetric binary channel).
+\item \textbf{Theorem~\ref{thm:chernoff} (Chernoff Tensorization Exponents and Parity-Resolved $\operatorname{sech}$-Lattice Law):} While product priors satisfy $\eta_{\chi^2}(q^{\otimes d}, K^{\otimes d}) = \eta_{\chi^2}(q, K)$, an elementary Chebyshev-tilted proof yields $\frac{1}{2} e^{-d C_{\max}(K) - \sqrt{2d V_{\max}(K)}} \le 1 - \eta_{\chi^2}(K^{\otimes d}) \le e^{-d C_{\max}(K)}$ for all $d \ge 1$ when $S_{ik} \neq \emptyset$, establishing $\lim_{d\to\infty} -\frac{1}{d}\log(1 - \eta_{\chi^2}(K^{\otimes d})) = C_{\max}(K)$. For $\BSC(p)^{\otimes d}$, we prove the exact even/odd parity prefactor law $1 - \eta_{\chi^2}(\BSC(p)^{\otimes d}) \sim \sqrt{2/(\pi d)}\, S_{\mathrm{par}(d)}(\alpha)\, e^{-d C(p)}$ governed by the Jacobi hyperbolic-secant lattice sums $S_{\mathrm{even}}(\alpha)$ and $S_{\mathrm{odd}}(\alpha)$.
+\end{itemize}
+
+All analytical formulas, spectral bounds, saturation classes, and asymptotic laws are verified numerically in an open-source Python suite (\url{https://github.com/lluiseriksson/sdpi-bhattacharyya-laplacian}).
+
+\section{Exact Bhattacharyya--Volatility Laplacian Decomposition}
+\label{sec:laplacian}
+
+Throughout, $K \in \R_{\ge 0}^{m \times n}$ ($m, n \ge 2$) is a row-stochastic matrix with rows $K_1, \dots, K_m \in \Delta_n$. For any full-support input prior $q \in \Delta_m^+$, let $r := qK \in \Delta_n$ be the induced output marginal ($r_j = \sum_{i=1}^m q_i K_{ij}$); restricting outputs to $\supp(r) = \{j \in [n] : r_j > 0\}$ leaves all divergences invariant, so without loss of generality $r_j > 0$ for all $j \in [n]$ in local statements.
+
+Define the normalized channel operator $A(q, K) := D_q^{1/2} K D_r^{-1/2} \in \R_{\ge 0}^{m \times n}$ and the symmetrized forward--backward Gram matrix
+\[
+G(q, K) := A(q, K) A(q, K)^\top = D_q^{1/2} K D_r^{-1} K^\top D_q^{1/2} \in \R_{\ge 0}^{m \times m},
+\]
+whose entries are $G(q, K)_{ik} = \sqrt{q_i q_k}\, W_{ik}(q)$ with
+\begin{equation}
+\label{eq:Wik}
+W_{ik}(q) := \sum_{j \in \supp(r)} \frac{K_{ij} K_{kj}}{r_j}.
+\end{equation}
+Since $G(q, K) \sqrt{q} = \sqrt{q}$ and $G(q, K) \succeq 0$ has eigenvalues $1 = \sigma_1^2 \ge \sigma_2^2 \ge \dots \ge \sigma_m^2 \ge 0$, the variational characterization of Pearson $\chi^2$ contraction \cite{AhlswedeGacs1976,MakurPolyanskiy2018} gives $\eta_{\chi^2}(q, K) = \sigma_2^2(q, K) = \lambda_2(G(q, K))$ and, more generally, $I_m - G(q, K)$ has eigenvalues $0 = 1 - \sigma_1^2 \le 1 - \sigma_2^2 \le \dots \le 1 - \sigma_m^2 \le 1$.
+
+\begin{definition}[Prior-Weighted Graph Laplacian and Support-Normalized Affinities]
+\label{def:lap}
+For any symmetric nonnegative matrix $M \in \R_{\ge 0}^{m \times m}$ and prior $q \in \Delta_m^+$, define the symmetric prior-weighted normalized graph Laplacian
+\[
+\calL_M(q) := \diag(M q) - D_q^{1/2} M D_q^{1/2} \in \R^{m \times m}.
+\]
+For each pair $(i, k) \in [m]^2$, let $S_{ik} := \{j \in [n] : K_{ij} K_{kj} > 0\}$ be the joint support, $r(S_{ik}) := \sum_{j \in S_{ik}} r_j \in [0, 1]$ its marginal output mass, and $\BC(K_i, K_k) := \sum_{j=1}^n \sqrt{K_{ij} K_{kj}}$ the Bhattacharyya coefficient. Define the three symmetric nonnegative affinity matrices $B, \widetilde{B}(q), V(q) \in \R_{\ge 0}^{m \times m}$ by $B_{ik} := \BC(K_i, K_k)^2$,
+\begin{align*}
+\widetilde{B}_{ik}(q) &:=
+\begin{cases}
+\dfrac{\BC(K_i, K_k)^2}{r(S_{ik})}, & S_{ik} \neq \emptyset,\\[6pt]
+0, & S_{ik} = \emptyset,
+\end{cases} \\
+V_{ik}(q) &:=
+\begin{cases}
+r(S_{ik})\, \Var_{Y \sim r(\cdot \mid S_{ik})}\!\left(\dfrac{\sqrt{K_{iY} K_{kY}}}{r_Y}\right), & S_{ik} \neq \emptyset,\\[6pt]
+0, & S_{ik} = \emptyset,
+\end{cases}
+\end{align*}
+where $r(\cdot \mid S_{ik})$ is the conditional probability distribution $r_j / r(S_{ik})$ on $S_{ik}$. Set $\calL_{\BC}(q) := \calL_B(q)$, $\widetilde{\calL}_{\BC}(q) := \calL_{\widetilde{B}(q)}(q)$, and $\widetilde{\calL}_{\mathrm{Var}}(q) := \calL_{V(q)}(q)$.
+\end{definition}
+
+Note that for any $v = D_q^{1/2} f \in \R^m$ and any symmetric $M \in \R_{\ge 0}^{m \times m}$,
+\begin{equation}
+\label{eq:quadform}
+v^\top \calL_M(q) v = \sum_{i,k=1}^m q_i q_k M_{ik} f_i^2 - \sum_{i,k=1}^m q_i q_k M_{ik} f_i f_k = \frac{1}{2} \sum_{i,k=1}^m q_i q_k M_{ik} (f_i - f_k)^2 \ge 0,
+\end{equation}
+with $\calL_M(q) \sqrt{q} = 0$, and the diagonal entries $M_{ii}$ cancel identically in $\calL_M(q)$. We label the eigenvalues of any PSD Laplacian $\calL_M(q)$ in non-decreasing order as $0 = \lambda_1(\calL_M(q)) \le \lambda_2(\calL_M(q)) \le \dots \le \lambda_m(\calL_M(q))$.
+
+\begin{theorem}[Exact Bhattacharyya--Volatility Laplacian Decomposition]
+\label{thm:laplacian}
+Let $K \in \R_{\ge 0}^{m \times n}$ be a Markov channel and $q \in \Delta_m^+$ any full-support prior.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=3pt]
+\item \textbf{Exact PSD Operator Splitting and Loewner Hierarchy.} The forward--backward contraction Laplacian decomposes identically as
+\begin{equation}
+\label{eq:splitting}
+I_m - G(q, K) \;=\; \widetilde{\calL}_{\BC}(q) \;+\; \widetilde{\calL}_{\mathrm{Var}}(q),
+\end{equation}
+and satisfies the three-tier Loewner ordering
+\begin{equation}
+\label{eq:loewner}
+I_m - G(q, K) \;=\; \widetilde{\calL}_{\BC}(q) + \widetilde{\calL}_{\mathrm{Var}}(q) \;\succeq\; \widetilde{\calL}_{\BC}(q) \;\succeq\; \calL_{\BC}(q) \;\succeq\; 0.
+\end{equation}
+\item \textbf{Full-Spectrum Weyl Bounds and Overlap-Graph Connectivity.} For every index $r \in \{2, \dots, m\}$, the squared singular values $\sigma_r^2(q, K)$ of $D_q^{1/2} K D_{qK}^{-1/2}$ satisfy
+\begin{equation}
+\label{eq:weyl}
+\sigma_r^2(q, K) \;\le\; 1 - \lambda_r\!\bigl(\widetilde{\calL}_{\BC}(q)\bigr) \;\le\; 1 - \lambda_r\!\bigl(\calL_{\BC}(q)\bigr) \;\le\; 1 - \min_{i \neq k} \BC(K_i, K_k)^2.
+\end{equation}
+Summing over $r = 2, \dots, m$ yields the exact Hilbert--Schmidt trace contraction bound
+\begin{equation}
+\label{eq:tracebound}
+\sum_{r=2}^m \sigma_r^2(q, K) \;\le\; (m - 1) - \sum_{\substack{i,k=1 \\ i \neq k}}^m q_k \widetilde{B}_{ik}(q) \;\le\; (m - 1) - \sum_{\substack{i,k=1 \\ i \neq k}}^m q_k \BC(K_i, K_k)^2.
+\end{equation}
+In particular, $\eta_{\chi^2}(q, K) = \sigma_2^2(q, K) < 1$ whenever the Bhattacharyya overlap graph $G_{\BC} := ([m], \{\{i,k\} : \BC(K_i, K_k) > 0\})$ is connected, even when $\eta_{\TV}(K) = 1$ and $\min_{i \neq k} \BC(K_i, K_k) = 0$.
+\item \textbf{Zero-Volatility Rigidity.} Equality $I_m - G(q, K) = \widetilde{\calL}_{\BC}(q)$ (equivalently $\widetilde{\calL}_{\mathrm{Var}}(q) = 0$) holds if and only if for every pair $i \neq k$ with $S_{ik} \neq \emptyset$, the ratio $j \mapsto \sqrt{K_{ij} K_{kj}} / r_j$ is constant on $S_{ik}$. In particular, every \emph{single-overlap channel} ($|S_{ik}| \le 1$ for all $i \neq k$, including all weighted graph-incidence channels, $\BEC(\epsilon)$, Z-channels, and nearest-neighbor lazy cycle walks) satisfies $I_m - G(q, K) = \widetilde{\calL}_{\BC}(q)$ identically for \emph{every} prior $q \in \Delta_m^+$.
+\item \textbf{Support-Normalized Finite Abelian Group Fourier--Bhattacharyya Inequality.} Let $\Gamma$ be a finite abelian group, $c \in \Delta(\Gamma)$ a probability distribution on $\Gamma$ with shifted distributions $(\tau_d c)(x) := c(x + d)$ and overlap supports $S_d := \{x \in \Gamma : c(x) c(x+d) > 0\}$, and $\hat{c}(\chi) := \sum_{x \in \Gamma} c(x) \chi(x)$ its Fourier transform for any character $\chi \in \widehat{\Gamma}$. Then
+\begin{equation}
+\label{eq:fourier}
+1 - |\hat{c}(\chi)|^2 \;\ge\; \sum_{\substack{d \in \Gamma \\ S_d \neq \emptyset}} \frac{\BC(c, \tau_d c)^2}{|S_d|} \bigl(1 - \operatorname{Re}\chi(d)\bigr) \;\ge\; \frac{1}{|\Gamma|} \sum_{d \in \Gamma} \BC(c, \tau_d c)^2 \bigl(1 - \operatorname{Re}\chi(d)\bigr),
+\end{equation}
+with exact equality in the first inequality for all $\chi \in \widehat{\Gamma}$ whenever $|S_d| \le 1$ for all $d \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} First compute $(W q)_i$ for each $i \in [m]$: using $r_j = \sum_{k=1}^m q_k K_{kj}$ and row stochasticity $\sum_j K_{ij} = 1$,
+\[
+(W q)_i = \sum_{k=1}^m q_k \sum_{j \in \supp(r)} \frac{K_{ij} K_{kj}}{r_j} = \sum_{j \in \supp(r)} \frac{K_{ij}}{r_j} \left(\sum_{k=1}^m q_k K_{kj}\right) = \sum_{j \in \supp(r)} K_{ij} = 1.
+\]
+Hence $\diag(W q) = I_m$, and therefore $I_m - G(q, K) = \diag(W q) - D_q^{1/2} W D_q^{1/2} = \calL_W(q)$.
+
+Now fix any pair $(i, k) \in [m]^2$. If $S_{ik} = \emptyset$, then $W_{ik}(q) = 0 = \widetilde{B}_{ik}(q) + V_{ik}(q)$. If $S_{ik} \neq \emptyset$, then since $q \in \Delta_m^+$ we have $r_j \ge q_i K_{ij} + q_k K_{kj} > 0$ for every $j \in S_{ik}$, so $r(S_{ik}) > 0$. Define the random variable $Z_{ik}(Y) := \sqrt{K_{iY} K_{kY}} / r_Y$ under the conditional probability law $Y \sim r(\cdot \mid S_{ik})$. Direct evaluation gives
+\begin{align*}
+\E_{r(\cdot \mid S_{ik})}[Z_{ik}] &= \sum_{j \in S_{ik}} \frac{r_j}{r(S_{ik})} \frac{\sqrt{K_{ij} K_{kj}}}{r_j} = \frac{\BC(K_i, K_k)}{r(S_{ik})}, \\
+\E_{r(\cdot \mid S_{ik})}[Z_{ik}^2] &= \sum_{j \in S_{ik}} \frac{r_j}{r(S_{ik})} \frac{K_{ij} K_{kj}}{r_j^2} = \frac{W_{ik}(q)}{r(S_{ik})}.
+\end{align*}
+By the identity $\E[Z_{ik}^2] = (\E[Z_{ik}])^2 + \Var(Z_{ik})$, multiplying both sides by $r(S_{ik})$ yields
+\begin{equation}
+\label{eq:edge_split}
+W_{ik}(q) \;=\; \frac{\BC(K_i, K_k)^2}{r(S_{ik})} \;+\; r(S_{ik})\, \Var_{r(\cdot \mid S_{ik})}(Z_{ik}) \;=\; \widetilde{B}_{ik}(q) + V_{ik}(q).
+\end{equation}
+Since the map $M \mapsto \calL_M(q)$ is linear in $M$, substituting \eqref{eq:edge_split} into $I_m - G(q, K) = \calL_W(q)$ establishes \eqref{eq:splitting}. Because $V_{ik}(q) \ge 0$ and $\widetilde{B}_{ik}(q) \ge B_{ik} \ge 0$ (as $r(S_{ik}) \le 1$ whenever $S_{ik} \neq \emptyset$), \eqref{eq:quadform} implies $\widetilde{\calL}_{\mathrm{Var}}(q) \succeq 0$ and $\widetilde{\calL}_{\BC}(q) - \calL_{\BC}(q) = \calL_{\widetilde{B}(q) - B}(q) \succeq 0$, proving \eqref{eq:loewner}.
+
+\textbf{(b)} By Weyl's monotonicity theorem applied to \eqref{eq:loewner}, we have $1 - \sigma_r^2(q, K) = \lambda_r(I_m - G(q, K)) \ge \lambda_r(\widetilde{\calL}_{\BC}(q)) \ge \lambda_r(\calL_{\BC}(q))$ for every $r \in \{2, \dots, m\}$. Moreover, writing $b_{\min} := \min_{i \neq k} \BC(K_i, K_k)^2$, for any $v = D_q^{1/2} f \perp \sqrt{q}$ with $\|v\|_2 = 1$ (so $\sum_i q_i f_i = 0$ and $\sum_i q_i f_i^2 = 1$), \eqref{eq:quadform} gives
+\begin{align*}
+v^\top \calL_{\BC}(q) v &= \frac{1}{2} \sum_{i \neq k} q_i q_k B_{ik} (f_i - f_k)^2 \\
+&\ge \frac{b_{\min}}{2} \sum_{i,k} q_i q_k (f_i - f_k)^2 = b_{\min} \left(\sum_i q_i f_i^2 - \left(\sum_i q_i f_i\right)^2\right) = b_{\min},
+\end{align*}
+so $\lambda_r(\calL_{\BC}(q)) \ge \lambda_2(\calL_{\BC}(q)) \ge b_{\min}$, proving \eqref{eq:weyl}. For \eqref{eq:tracebound}, note that $\Tr(\calL_M(q)) = \sum_i (Mq)_i - \sum_i q_i M_{ii} = \sum_{i \neq k} q_k M_{ik}$, and taking traces in \eqref{eq:loewner} gives $\sum_{r=2}^m (1 - \sigma_r^2) = \Tr(I_m - G(q, K)) \ge \Tr(\widetilde{\calL}_{\BC}(q)) \ge \Tr(\calL_{\BC}(q))$. Finally, by \eqref{eq:quadform}, $v^\top \widetilde{\calL}_{\BC}(q) v = 0$ iff $f_i = f_k$ whenever $\BC(K_i, K_k) > 0$; hence if $G_{\BC}$ is connected, $\ker(\widetilde{\calL}_{\BC}(q)) = \operatorname{span}\{\sqrt{q}\}$, so $\lambda_2(\widetilde{\calL}_{\BC}(q)) > 0$ and $\eta_{\chi^2}(q, K) \le 1 - \lambda_2(\widetilde{\calL}_{\BC}(q)) < 1$.
+
+\textbf{(c)} By \eqref{eq:quadform}, $\widetilde{\calL}_{\mathrm{Var}}(q) = 0$ iff $q_i q_k V_{ik}(q) = 0$ for all $i \neq k$. Since $q_i, q_k > 0$, this holds iff $\Var_{r(\cdot \mid S_{ik})}(\sqrt{K_{iY} K_{kY}}/r_Y) = 0$ whenever $S_{ik} \neq \emptyset$, i.e., $j \mapsto \sqrt{K_{ij} K_{kj}} / r_j$ is constant on $S_{ik}$. When $|S_{ik}| \le 1$, any function on $S_{ik}$ is trivially constant, so $V_{ik}(q) = 0$ for every $q \in \Delta_m^+$.
+
+\textbf{(d)} Consider the convolution channel $K_{xy} := c(y - x)$ on $\Gamma$ with uniform prior $u_x = 1/|\Gamma|$. Then $r_y = 1/|\Gamma|$ for all $y \in \Gamma$, and for any $x, z \in \Gamma$ with $d := z - x$, the joint support $S_{x, x+d} = \{y \in \Gamma : c(y - x) c(y - x - d) > 0\}$ has cardinality $|S_{x, x+d}| = |S_{-d}| = |S_d|$ (via $w = y - x - d$) and marginal mass $r(S_{x, x+d}) = |S_d|/|\Gamma|$, while $\BC(K_x, K_{x+d}) = \BC(c, \tau_d c)$. Thus $G(u, K)$, $\widetilde{\calL}_{\BC}(u)$, and $\calL_{\BC}(u)$ are all $\Gamma$-invariant convolution operators, simultaneously diagonalized by the orthonormal character basis $\{|\Gamma|^{-1/2}\chi : \chi \in \widehat{\Gamma}\}$. On the eigenvector $\chi$, $G(u, K)$ has eigenvalue $|\hat{c}(\chi)|^2$, while $\widetilde{\calL}_{\BC}(u)$ has eigenvalue
+\[
+\frac{1}{|\Gamma|} \sum_{\substack{d \in \Gamma \\ S_d \neq \emptyset}} \frac{\BC(c, \tau_d c)^2}{|S_d| / |\Gamma|} \bigl(1 - \chi(d)\bigr) = \sum_{\substack{d \in \Gamma \\ S_d \neq \emptyset}} \frac{\BC(c, \tau_d c)^2}{|S_d|} \bigl(1 - \operatorname{Re}\chi(d)\bigr),
+\]
+using symmetry $|S_{-d}| = |S_d|$ and $\BC(c, \tau_{-d} c) = \BC(c, \tau_d c)$ to take real parts. Evaluating \eqref{eq:loewner} on the character $\chi$ yields \eqref{eq:fourier}, and part~(c) gives exact equality when $|S_d| \le 1$ for all $d \neq 0$.
+\end{proof}
+
+\begin{example}[Lazy Cycle Walk $W_m$ on $\Z_m$: Exactness and Factor-$m$ Improvement]
+\label{ex:cycle}
+Let $\Gamma = \Z_m$ ($m \ge 4$) and $c = \frac{1}{2}(\delta_0 + \delta_1)$, defining the lazy cycle walk channel $(W_m)_{ij} = \frac{1}{2}(\delta_{j, i} + \delta_{j, i+1 \bmod m})$. Because rows $0$ and $\lfloor m/2 \rfloor$ have disjoint supports, Dobrushin's coefficient is trivial ($\eta_{\TV}(W_m) = 1$) and $\min_{i \neq k} \BC = 0$. Yet $S_{\pm 1}$ has cardinality $|S_{\pm 1}| = 1$ with $\BC(c, \tau_{\pm 1} c) = 1/2$, while $S_d = \emptyset$ for all $d \notin \{0, \pm 1\}$. By Theorem~\ref{thm:laplacian}(c)--(d), $\widetilde{\calL}_{\mathrm{Var}}(u) \equiv 0$ and for every Fourier mode $t \in \{1, \dots, m-1\}$,
+\[
+1 - \sigma_t^2(u, W_m) = \lambda_t\!\bigl(\widetilde{\calL}_{\BC}(u)\bigr) = 2 \cdot \frac{(1/2)^2}{1}\bigl(1 - \cos(2\pi t / m)\bigr) = \sin^2\!\left(\frac{\pi t}{m}\right),
+\]
+matching the exact spectrum identically, whereas unnormalized $\calL_{\BC}(u)$ yields $\frac{1}{m}\sin^2(\pi t / m)$—a strict factor-$m$ improvement!
+\end{example}
+
+\section{Binary-Input Harmonic-Risk Duality and Saturation Rigidity}
+\label{sec:binary}
+
+We now specialize to an arbitrary binary-input discrete channel $K = \binom{p}{q}$ ($p, q \in \Delta_n$) with joint support $S := \{j \in [n] : p_j q_j > 0\}$. Under input prior $\mathrm{Bern}(y)$ ($y \in (0, 1)$), the output marginal is $r_y := (1-y)p + y q$, and the Bayesian posterior probability of $X = 1$ given $Y = j$ is $\Pi(j) := y q_j / r_y(j)$ for $j \in \supp(r_y)$.
+
+For $m = 2$, the unique unit vector $v \perp \sqrt{(1-y, y)}$ corresponds to $f_1 = \sqrt{y/(1-y)}$, $f_2 = -\sqrt{(1-y)/y}$, so $q_1 q_2 (f_1 - f_2)^2 = 1$. Substituting into $I_2 - G(y, K) = \calL_W(y)$ from the proof of Theorem~\ref{thm:laplacian}(a) yields the exact \emph{harmonic overlap risk}
+\begin{equation}
+\label{eq:Hpq}
+H_{p,q}(y) \;:=\; 1 - \eta_{\chi^2}(y; p, q) \;=\; W_{12}(y) \;=\; \sum_{j \in S} \frac{p_j q_j}{(1-y)p_j + y q_j}, \qquad y \in (0, 1).
+\end{equation}
+Notice that $H_{p,q}(y)$ extends continuously to $[0, 1]$ with boundary limits $H_{p,q}(0^+) = \sum_{j \in S} q_j = Q(\supp(p))$ and $H_{p,q}(1^-) = \sum_{j \in S} p_j = P(\supp(q))$, where $P(A) := \sum_{j \in A} p_j$ and $Q(A) := \sum_{j \in A} q_j$. Define the support-restricted Pearson discrepancies
+\begin{equation}
+\label{eq:deltas}
+\Delta_0(p, q) := \sum_{j \in S} q_j \left(\frac{q_j}{p_j} - 1\right),
+\qquad
+\Delta_1(p, q) := \sum_{j \in S} p_j \left(\frac{p_j}{q_j} - 1\right).
+\end{equation}
+
+\begin{theorem}[Harmonic-Risk Calculus, Four-Regime Trichotomy, and Exact Saturation Rigidity]
+\label{thm:binary}
+Let $K = \binom{p}{q}$ ($p, q \in \Delta_n$) be any binary-input channel with joint support $S$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=3pt]
+\item \textbf{Exact Posterior-Covariance Calculus and Strict Convexity.} On $(0, 1)$, $H_{p,q} \in C^\infty(0, 1)$ satisfies
+\begin{align}
+H_{p,q}(y) &= \frac{\E_{r_y}[\Pi(1-\Pi)]}{y(1-y)}, \label{eq:Hpost}\\
+H'_{p,q}(y) &= \sum_{j \in S} \frac{p_j q_j (p_j - q_j)}{r_y(j)^2} = -\frac{\Cov_{r_y}\bigl(\Pi,\, \Pi(1-\Pi)\bigr)}{y^2(1-y)^2}, \label{eq:Hprime}\\
+H''_{p,q}(y) &= 2 \sum_{j \in S} \frac{p_j q_j (q_j - p_j)^2}{r_y(j)^3} = \frac{2}{y^3(1-y)^3}\, \E_{r_y}\!\left[\Pi(1-\Pi)(\Pi - y)^2\right] \ge 0. \label{eq:Hpp}
+\end{align}
+Consequently, $H_{p,q}$ is convex on $[0, 1]$, and strictly convex unless $p_j = q_j$ for all $j \in S$. Moreover, for every $y \in (0, 1)$, the exact Bhattacharyya slack equals the posterior-volatility variance:
+\begin{equation}
+\label{eq:varslack}
+\bigl(1 - \BC(p, q)^2\bigr) - \eta_{\chi^2}(y; p, q) \;=\; \Var_{r_y}\!\left(\frac{\sqrt{p(Y) q(Y)}}{r_y(Y)}\right) \;=\; \frac{\Var_{r_y}\!\bigl(\sqrt{\Pi(1-\Pi)}\bigr)}{y(1-y)} \;\ge\; 0.
+\end{equation}
+\item \textbf{Exact Minimizer Phase Classification.} Assume $S \neq \emptyset$ (otherwise $H_{p,q} \equiv 0$ and $\eta_{\chi^2}(p, q) = 1$). Then $H'_{p,q}(0^+) = -\Delta_0(p, q)$ and $H'_{p,q}(1^-) = +\Delta_1(p, q)$, and $(p, q)$ falls into exactly one of four mutually exclusive regimes:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Flat Generalized-$\BEC$ Regime ($p_j = q_j\ \forall j \in S$, equivalently $\Delta_0 = \Delta_1 = 0$):} $H_{p,q}(y) \equiv P(S) = Q(S)$ is constant on $[0, 1]$ and $\eta_{\chi^2}(p, q) = 1 - P(S) = \TV(p, q)$.
+\item \emph{Phase~I (Left-Boundary Z-Regime: $\Delta_0 \le 0 < \Delta_1$):} $H_{p,q}$ is strictly increasing on $[0, 1]$, uniquely minimized at $y^* = 0^+$, and $\eta_{\chi^2}(p, q) = 1 - Q(\supp(p)) = Q(\supp(p)^c)$.
+\item \emph{Phase~II (Right-Boundary Reverse-Z Regime: $\Delta_1 \le 0 < \Delta_0$):} $H_{p,q}$ is strictly decreasing on $[0, 1]$, uniquely minimized at $y^* = 1^-$, and $\eta_{\chi^2}(p, q) = 1 - P(\supp(q)) = P(\supp(q)^c)$.
+\item \emph{Phase~III (Strict Interior Harmonic Regime: $\Delta_0 > 0$ and $\Delta_1 > 0$):} $H_{p,q}$ attains a unique strict interior minimum at $y^* \in (0, 1)$ solving $\Cov_{r_{y^*}}(\Pi, \Pi(1-\Pi)) = 0$. In particular, every full-support pair ($\supp(p) = \supp(q)$, $p \neq q$) lies in Phase~III.
+\end{itemize}
+\item \textbf{Exact Three-Class Global Bhattacharyya Saturation Rigidity.} The upper bound $\eta_{\chi^2}(p, q) \le 1 - \BC(p, q)^2$ holds with equality if and only if $(p, q)$ belongs to one of three canonical classes:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em,itemsep=2pt]
+\item \emph{Trivial or disjoint:} $p = q$ ($\eta_{\chi^2} = 0$) or $S = \emptyset$ ($\eta_{\chi^2} = 1$).
+\item \emph{Generalized Z-channel (boundary saturation):} $S \neq \emptyset$ and either $\supp(p) \subseteq \supp(q)$ with $q_j = c p_j$ for all $j \in \supp(p)$ ($c \in (0, 1)$, Phase~I), or $\supp(q) \subseteq \supp(p)$ with $p_j = c q_j$ for all $j \in \supp(q)$ ($c \in (0, 1)$, Phase~II); in both cases $\eta_{\chi^2}(p, q) = 1 - c = 1 - \BC(p, q)^2$.
+\item \emph{Full-support two-ratio channel (interior saturation):} $\supp(p) = \supp(q)$ and the likelihood-ratio spectrum $\{p_j / q_j : j \in S\}$ takes exactly two distinct values $\{r_1, r_2\}$ (so merging outputs with equal likelihood ratio identifies $K$ with a $2 \times 2$ binary asymmetric channel $\BAC(a, b)$), with unique optimal prior $y^* = \sqrt{r_1 r_2}/(1 + \sqrt{r_1 r_2})$ and $\eta_{\chi^2}(p, q) = (\sqrt{a(1-b)} - \sqrt{b(1-a)})^2 = 1 - \BC(p, q)^2$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} For every $j \in \supp(r_y)$, $\Pi(j) = y q_j / r_y(j)$ and $1 - \Pi(j) = (1-y)p_j / r_y(j)$, so $r_y(j)\Pi(j)(1-\Pi(j)) = y(1-y) p_j q_j / r_y(j)$ (which vanishes automatically outside $S$), giving \eqref{eq:Hpost}. Differentiating \eqref{eq:Hpq} termwise yields the first equalities in \eqref{eq:Hprime} and \eqref{eq:Hpp}. Moreover,
+\[
+y - \Pi(j) = y\bigl(1 - \Pi(j)\bigr) - (1-y)\Pi(j) = y(1-y)\,\frac{p_j - q_j}{r_y(j)},
+\]
+so $\frac{p_j q_j (p_j - q_j)}{r_y(j)^2} = \frac{1}{y^2(1-y)^2} r_y(j) \Pi(j)(1-\Pi(j))(y - \Pi(j))$. Summing over $j \in \supp(r_y)$ and using $\E_{r_y}[\Pi] = y$ gives $\E_{r_y}[\Pi(1-\Pi)(y - \Pi)] = -\Cov_{r_y}(\Pi, \Pi(1-\Pi))$, proving \eqref{eq:Hprime}. Similarly,
+\[
+\frac{p_j q_j (q_j - p_j)^2}{r_y(j)^3} = \frac{1}{y^3(1-y)^3}\, r_y(j)\, \Pi(j)(1-\Pi(j))\,(\Pi(j) - y)^2,
+\]
+proving \eqref{eq:Hpp}. Clearly $H''_{p,q}(y) = 0$ iff $p_j = q_j$ for all $j \in S$. Finally, setting $Z(Y) := \sqrt{p(Y)q(Y)} / r_y(Y) = \sqrt{\Pi(Y)(1-\Pi(Y))} / \sqrt{y(1-y)}$ under $Y \sim r_y$, we have $\E_{r_y}[Z] = \sum_j \sqrt{p_j q_j} = \BC(p, q)$ and $\E_{r_y}[Z^2] = \sum_{j \in S} p_j q_j / r_y(j) = H_{p,q}(y)$, so $H_{p,q}(y) - \BC(p, q)^2 = \Var_{r_y}(Z)$, proving \eqref{eq:varslack}.
+
+\textbf{(b)} Letting $y \to 0^+$ and $y \to 1^-$ in the finite sum \eqref{eq:Hprime} gives $H'_{p,q}(0^+) = \sum_{j \in S} q_j(1 - q_j/p_j) = -\Delta_0(p, q)$ and $H'_{p,q}(1^-) = \sum_{j \in S} p_j(p_j/q_j - 1) = \Delta_1(p, q)$. Since $H''_{p,q} \ge 0$, $H'_{p,q}$ is non-decreasing on $[0, 1]$, so $-\Delta_0 \le \Delta_1$ always holds, with equality $-\Delta_0 = \Delta_1$ iff $H''_{p,q} \equiv 0$, i.e., $p_j = q_j$ for all $j \in S$ (in which case $\Delta_0 = \Delta_1 = 0$ and $H_{p,q} \equiv P(S) = 1 - \TV(p, q)$). Otherwise $H_{p,q}$ is strictly convex and $-\Delta_0 < \Delta_1$, partitioning cleanly into: $0 \le -\Delta_0 < \Delta_1$ (Phase~I, $H' > 0$ on $(0, 1)$, minimum at $0^+$), $-\Delta_0 < \Delta_1 \le 0$ (Phase~II, $H' < 0$ on $(0, 1)$, minimum at $1^-$), and $-\Delta_0 < 0 < \Delta_1$ (Phase~III, unique interior root of $H'(y^*) = 0$). When $\supp(p) = \supp(q)$ and $p \neq q$, $\Delta_0 = \chi^2(q \,\|\, p) > 0$ and $\Delta_1 = \chi^2(p \,\|\, q) > 0$, placing $(p, q)$ automatically in Phase~III.
+
+\textbf{(c)} Recall $\eta_{\chi^2}(p, q) = 1 - \min_{y \in [0, 1]} H_{p,q}(y)$. Assume $p \neq q$ and $S \neq \emptyset$. We analyze each regime from part~(b):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Flat $\BEC$ regime:} $p_j = q_j$ on $S$ and $p \neq q$ imply $0 < P(S) < 1$ and $\BC(p, q) = P(S)$, so $H_{p,q} \equiv P(S) > P(S)^2 = \BC(p, q)^2$; saturation never occurs.
+\item \emph{Phase~I ($\Delta_0 \le 0 < \Delta_1$):} Here $\min H_{p,q} = H_{p,q}(0^+) = Q(S)$. By Cauchy--Schwarz on $S$,
+\[
+\BC(p, q)^2 = \left(\sum_{j \in S} \sqrt{p_j q_j}\right)^2 \le P(S)\, Q(S) \le Q(S) = H_{p,q}(0^+),
+\]
+with equality iff $P(S) = 1$ (so $\supp(p) \subseteq \supp(q)$) \emph{and} there exists $c > 0$ such that $q_j = c p_j$ for all $j \in S$. Summing over $j \in S$ forces $c = Q(S) \in (0, 1)$ (since $p \neq q$). Conversely, any such generalized Z-channel has $\Delta_0 = c(c-1) < 0 < c^{-1}-1 = \Delta_1$, hence lies in Phase~I with $\eta_{\chi^2} = 1 - c = 1 - \BC^2$. Phase~II is identical by exchanging $p$ and $q$.
+\item \emph{Phase~III ($\Delta_0, \Delta_1 > 0$):} Here the minimum is achieved at a unique interior $y^* \in (0, 1)$. By \eqref{eq:varslack}, $H_{p,q}(y^*) = \BC(p, q)^2$ iff $Z(j) = \sqrt{p_j q_j} / r_{y^*}(j)$ is constant across \emph{all} $j \in \supp(r_{y^*}) = \supp(p) \cup \supp(q)$. Since $Z(j) > 0$ on $S \neq \emptyset$ and $Z(j) = 0$ outside $S$, constancy forces $\supp(p) = \supp(q) = S$ and the existence of $\kappa > 0$ such that for every $j \in S$,
+\[
+\frac{\sqrt{p_j q_j}}{(1-y^*)p_j + y^* q_j} = \kappa \quad \Longleftrightarrow \quad (1-y^*)\sqrt{\frac{p_j}{q_j}} + y^*\sqrt{\frac{q_j}{p_j}} = \frac{1}{\kappa}.
+\]
+Setting $\Lambda_j := \sqrt{p_j / q_j} > 0$, this is the quadratic equation $(1-y^*)\Lambda_j^2 - \kappa^{-1}\Lambda_j + y^* = 0$, which has at most two positive roots $\Lambda_+, \Lambda_-$ satisfying $\Lambda_+ \Lambda_- = y^* / (1 - y^*)$. Since $p \neq q$, the likelihood ratio $r_j := p_j / q_j = \Lambda_j^2$ must take \emph{exactly two} distinct values $\{r_1, r_2\}$ on $S$ (one $> 1$, one $< 1$), and $y^* / (1 - y^*) = \sqrt{r_1 r_2} \iff y^* = \sqrt{r_1 r_2}/(1 + \sqrt{r_1 r_2})$. Merging outputs with $p_j / q_j = r_1$ into symbol $1$ (total mass $a$ under $p$, $b$ under $q$) and outputs with $p_j / q_j = r_2$ into symbol $2$ yields a $\BAC(a, b)$ with identical $H_{p,q}(y)$ and $\BC(p, q) = \sqrt{ab} + \sqrt{(1-a)(1-b)}$, giving $1 - \BC(p, q)^2 = (\sqrt{a(1-b)} - \sqrt{b(1-a)})^2$. Conversely, any full-support two-ratio channel satisfies this quadratic equation at $y^* = \sqrt{r_1 r_2}/(1 + \sqrt{r_1 r_2})$ with constant $Z(j)$, so $\Var_{r_{y^*}}(Z) = 0$ and saturation holds. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Polytope-Vertex Binary Reduction and the Universal Factor-of-2 Le Cam Sandwich}
+\label{sec:sandwich}
+
+We next lift Theorem~\ref{thm:binary} to arbitrary $m \times n$ Markov channels $K$. Recall that the squared Hellinger distance is $H^2(p, q) := 1 - \BC(p, q) = \frac{1}{2}\sum_{j=1}^n (\sqrt{p_j} - \sqrt{q_j})^2$ and the symmetric Le Cam (triangular) discrimination is
+\[
+\LC(p, q) := \frac{1}{2}\sum_{j : p_j + q_j > 0} \frac{(p_j - q_j)^2}{p_j + q_j} = 1 - \sum_{j \in S} \frac{2 p_j q_j}{p_j + q_j} = 1 - H_{p,q}\!\left(\tfrac{1}{2}\right).
+\]
+For an $m \times n$ channel $K$, define the pairwise maxima $H^2_{\max}(K) := \max_{i < k} H^2(K_i, K_k)$, $\LC_{\max}(K) := \max_{i < k} \LC(K_i, K_k)$, and $\BC_{\min}(K) := \min_{i < k} \BC(K_i, K_k)$.
+
+\begin{theorem}[Polytope-Vertex Binary Reduction and Universal Factor-of-2 Le Cam Sandwich]
+\label{thm:sandwich}
+Let $K \in \R_{\ge 0}^{m \times n}$ ($m, n \ge 2$) be any Markov channel.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=3pt]
+\item \textbf{Binary-Input Reduction} (\cite{CohenKempermanZbaganu1998,OrdentlichPolyanskiy2022}; self-contained polytope proof). The global $\chi^2$-contraction coefficient reduces identically to binary-input subchannels:
+\begin{equation}
+\label{eq:binary_red}
+\eta_{\chi^2}(K) \;=\; \max_{1 \le i < k \le m} \eta_{\chi^2}(K_i, K_k) \;=\; 1 - \min_{1 \le i < k \le m} \inf_{y \in (0, 1)} H_{K_i, K_k}(y).
+\end{equation}
+\item \textbf{Universal Two-Sided Sandwich.} Every Markov channel $K$ satisfies
+\begin{equation}
+\label{eq:sandwich}
+H^2_{\max}(K) \;\le\; \LC_{\max}(K) \;\le\; \eta_{\chi^2}(K) \;\le\; \min\!\left\{\eta_{\TV}(K),\; 1 - \BC_{\min}(K)^2\right\} \;\le\; 2 H^2_{\max}(K).
+\end{equation}
+In particular, whenever $\eta_{\chi^2}(K) > 0$,
+\begin{equation}
+\label{eq:factor2}
+1 \;\le\; \frac{\eta_{\chi^2}(K)}{\LC_{\max}(K)} \;\le\; \frac{1 - \BC_{\min}(K)^2}{\LC_{\max}(K)} \;\le\; 2.
+\end{equation}
+\item \textbf{Universal Sharpness and Complementary Extremals.}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em,itemsep=2pt]
+\item \emph{Exact lower bound for exchange-symmetric channels:} If $(p, q)$ is exchange-symmetric (there exists a permutation $\pi$ of $[n]$ with $q_j = p_{\pi(j)}$ for all $j$, including every binary memoryless symmetric channel), then $H_{p,q}(1-y) = H_{p,q}(y)$, $y^* = 1/2$, and $\eta_{\chi^2}(p, q) = \LC(p, q)$ identically. Moreover, $\eta_{\chi^2}(p, q)/\LC(p, q) \to 1$ in both the high-noise limit $p \to q$ and the disjoint limit $\BC(p, q) \to 0$.
+\item \emph{Sharpness of the constant $2$:} For the Z-channel family $Z_\epsilon = \binom{1\ \ 0}{1-\epsilon\ \ \epsilon}$ ($\epsilon \in (0, 1)$), $\eta_{\chi^2}(Z_\epsilon) = \epsilon$ while $\LC(Z_\epsilon) = \epsilon / (2 - \epsilon)$, so $\eta_{\chi^2}(Z_\epsilon) / \LC(Z_\epsilon) = 2 - \epsilon \to 2$ as $\epsilon \to 0^+$.
+\item \emph{Incomparability of the Dobrushin and Bhattacharyya ceilings:} On $\BSC(\frac{1}{2} - \varepsilon)$, $(1 - \BC^2)/\eta_{\TV} = 2\varepsilon \to 0$ (quadratic improvement), whereas on $\BEC(1 - \delta)$, $\eta_{\TV} / (1 - \BC^2) = 1/(2 - \delta) \to 1/2$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} Obviously $\eta_{\chi^2}(K) \ge \max_{i < k} \eta_{\chi^2}(K_i, K_k)$ by restricting priors to two-point supports. For the reverse inequality, fix any $q \in \Delta_m$ and any output function $g \in \R^n$ with $\Var_{qK}(g) > 0$. By the dual variational characterization $\eta_{\chi^2}(q, K) = \sup_{\Var_{qK}(g) > 0} \Var_q(Kg) / \Var_{qK}(g)$, shift $g \mapsto g - \E_{qK}[g]\mathbf{1}$ so that $\E_q[Kg] = \E_{qK}[g] = 0$. Set $h_i := (Kg)_i$ and $s_i := (Kg^2)_i \ge h_i^2 \ge 0$ (by Jensen's inequality), and let $\lambda := (\sum_i q_i h_i^2)/(\sum_i q_i s_i) \in [0, 1]$ (assuming $\lambda > 0$, otherwise trivial). Then $q$ lies in the compact convex polytope $P_h := \{w \in \Delta_m : \sum_{i=1}^m w_i h_i = 0\}$ and satisfies $\sum_{i=1}^m q_i(h_i^2 - \lambda s_i) = 0$. Writing $q = \sum_\alpha t_\alpha w^{(\alpha)}$ as a convex combination of extreme points (vertices) of $P_h$, every vertex of the intersection of the simplex $\Delta_m$ with a single hyperplane has $|\supp(w^{(\alpha)})| \le 2$: either a single-coordinate vertex $e_i$ with $h_i = 0$ (where $h_i^2 - \lambda s_i = -\lambda s_i \le 0$) or a two-point vertex $w = (1-y)e_i + y e_k$ with $h_i > 0 > h_k$ and $y = h_i / (h_i - h_k) \in (0, 1)$. Because $\sum_\alpha t_\alpha \sum_r w^{(\alpha)}_r (h_r^2 - \lambda s_r) = 0$ and $\sum_i q_i h_i^2 > 0$, at least one two-point vertex $w^* = (1-y)e_i + y e_k \in P_h$ satisfies $\sum_r w^*_r (h_r^2 - \lambda s_r) \ge 0$. Since $(1-y)s_i + y s_k \ge (1-y)h_i^2 + y h_k^2 > 0$, we obtain
+\[
+\eta_{\chi^2}(K_i, K_k) \;\ge\; \eta_{\chi^2}(w^*, K) \;\ge\; \frac{\Var_{w^*}(Kg)}{\Var_{w^* K}(g)} = \frac{(1-y)h_i^2 + y h_k^2}{(1-y)s_i + y s_k} \;\ge\; \lambda.
+\]
+Taking the supremum over $g$ and $q$ establishes \eqref{eq:binary_red}.
+
+\textbf{(b)} For any pair $(p, q)$ of distributions on $[n]$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item Comparing term-by-term for $p_j + q_j > 0$, $(\sqrt{p_j} + \sqrt{q_j})^2 = p_j + q_j + 2\sqrt{p_j q_j} \ge p_j + q_j$, so
+\[
+\LC(p, q) = \frac{1}{2}\sum_j \frac{(\sqrt{p_j} - \sqrt{q_j})^2(\sqrt{p_j} + \sqrt{q_j})^2}{p_j + q_j} \ge \frac{1}{2}\sum_j (\sqrt{p_j} - \sqrt{q_j})^2 = H^2(p, q).
+\]
+\item By \eqref{eq:Hpq}, $\eta_{\chi^2}(p, q) = 1 - \inf_{y \in (0, 1)} H_{p,q}(y) \ge 1 - H_{p,q}(1/2) = \LC(p, q)$.
+\item For every $y \in (0, 1)$ and $j \in S$, $(1-y)p_j + y q_j \le \max(p_j, q_j)$, so $H_{p,q}(y) \ge \sum_j \min(p_j, q_j) = 1 - \TV(p, q)$, giving $\eta_{\chi^2}(p, q) \le \TV(p, q)$; simultaneously Theorem~\ref{thm:binary}(a) gives $\eta_{\chi^2}(p, q) \le 1 - \BC(p, q)^2$.
+\item Finally, $1 - \BC(p, q)^2 = (1 + \BC(p, q))(1 - \BC(p, q)) \le 2 H^2(p, q)$.
+\end{itemize}
+Taking $\max_{1 \le i < k \le m}$ across all inequalities and invoking \eqref{eq:binary_red} yields \eqref{eq:sandwich} and \eqref{eq:factor2}.
+
+\textbf{(c)} For (i), if $q_j = p_{\pi(j)}$, re-indexing the sum \eqref{eq:Hpq} by $\pi$ yields $H_{p,q}(1 - y) = H_{p,q}(y)$; by convexity, $H_{p,q}(1/2) \le \frac{1}{2}(H_{p,q}(y) + H_{p,q}(1-y)) = H_{p,q}(y)$ for all $y \in (0, 1)$, so $y^* = 1/2$ and $\eta_{\chi^2}(p, q) = \LC(p, q)$. As $q_j = p_j(1 + \varepsilon\delta_j)$ with $\sum p_j \delta_j = 0$ and $\varepsilon \to 0$, direct Taylor expansion gives both $\LC(p, q) = \frac{\varepsilon^2}{4}\sum p_j \delta_j^2 + O(\varepsilon^3)$ and $1 - \BC(p, q)^2 = \frac{\varepsilon^2}{4}\sum p_j \delta_j^2 + O(\varepsilon^3)$, forcing $\eta_{\chi^2}/\LC \to 1$; as $\BC \to 0$, $H^2 \to 1$ and $1 - \BC^2 \to 1$, again forcing $\eta_{\chi^2}/\LC \to 1$. Parts (ii) and (iii) follow immediately by direct substitution into $H_{p,q}$, $\LC$, $\TV$, and $\BC$.
+\end{proof}
+
+\section{Tensor-Power Chernoff Amplification and Parity-Resolved \texorpdfstring{$\operatorname{sech}$}{sech}-Lattice Laws}
+\label{sec:chernoff}
+
+Consider the $d$-fold product channel $K^{\otimes d} \in \R_{\ge 0}^{m^d \times n^d}$ acting independently on $d$ parallel uses of $K$. For any two distributions $p, q \in \Delta_n$, define the Chernoff function $\psi_{p,q}(t) := \sum_{j \in S} p_j^t q_j^{1-t}$ ($t \in [0, 1]$, extended by $\psi_{p,q}(0) = Q(S)$ and $\psi_{p,q}(1) = P(S)$) and the Chernoff information \cite{Chernoff1952}
+\[
+C(p, q) := -\log \inf_{t \in [0, 1]} \psi_{p,q}(t) \in [0, \infty], \qquad C_{\max}(K) := \max_{1 \le i < k \le m} C(K_i, K_k).
+\]
+Whenever $S_{ik} \neq \emptyset$ for all $i, k \in [m]$, define the finite channel log-likelihood spread
+\[
+V_{\max}(K) := \max_{1 \le i < k \le m} \max_{j \in S_{ik}} \left(\log \frac{K_{ij}}{K_{kj}}\right)^2 < \infty.
+\]
+
+\begin{theorem}[Product-Prior Invariance, Exact Chernoff Tensorization Exponent, and Parity $\operatorname{sech}$-Lattice Law]
+\label{thm:chernoff}
+Let $K \in \R_{\ge 0}^{m \times n}$ be a discrete Markov channel.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=3pt]
+\item \textbf{Product-Prior Dimension-Free Invariance.} For every full-support prior $q \in \Delta_m^+$ and every $d \ge 1$, $\eta_{\chi^2}(q^{\otimes d}, K^{\otimes d}) = \eta_{\chi^2}(q, K)$.
+\item \textbf{Uniform Finite-$d$ Chebyshev-Tilted Sandwich and Exact Chernoff Rate.} Assume $S_{ik} \neq \emptyset$ for all $i, k \in [m]$ (otherwise $\eta_{\chi^2}(K) = \eta_{\chi^2}(K^{\otimes d}) = 1$ for all $d \ge 1$). Then for every integer $d \ge 1$,
+\begin{equation}
+\label{eq:cheb_sandwich}
+\begin{aligned}
+\frac{1}{2}\, \exp\!\left(-d\, C_{\max}(K) - \sqrt{2 d\, V_{\max}(K)}\right)
+&\;\le\; 1 - \eta_{\TV}(K^{\otimes d}) \\
+&\;\le\; 1 - \eta_{\chi^2}(K^{\otimes d}) \;\le\; \exp\!\bigl(-d\, C_{\max}(K)\bigr).
+\end{aligned}
+\end{equation}
+Consequently, the global $\chi^2$- and $\TV$-contraction deficits share the exact asymptotic Chernoff exponent:
+\begin{equation}
+\label{eq:chernoff_limit}
+\lim_{d \to \infty} -\frac{1}{d} \log\bigl(1 - \eta_{\chi^2}(K^{\otimes d})\bigr) \;=\; \lim_{d \to \infty} -\frac{1}{d} \log\bigl(1 - \eta_{\TV}(K^{\otimes d})\bigr) \;=\; C_{\max}(K).
+\end{equation}
+\item \textbf{Exact Parity-Resolved $\operatorname{sech}$-Lattice Law for $\BSC(p)^{\otimes d}$.} For the binary symmetric channel $\BSC(p)$ ($p \in (0, 1/2)$) with Chernoff information $C(p) := -\log(2\sqrt{p(1-p)})$ and log-odds $\alpha := \log((1-p)/p) > 0$,
+\begin{equation}
+\label{eq:bsc_exact}
+1 - \eta_{\chi^2}\!\bigl(\BSC(p)^{\otimes d}\bigr) \;=\; 2^{-d}\, e^{-d C(p)} \sum_{k=0}^d \binom{d}{k}\, \operatorname{sech}\!\left(\left(k - \frac{d}{2}\right)\alpha\right),
+\end{equation}
+and as $d \to \infty$ along even or odd $d$ separately,
+\begin{equation}
+\label{eq:bsc_asymp}
+\lim_{\substack{d \to \infty \\ d \equiv \rho \pmod 2}} \sqrt{\frac{\pi d}{2}}\, e^{d C(p)}\, \bigl(1 - \eta_{\chi^2}(\BSC(p)^{\otimes d})\bigr) \;=\; S_\rho(\alpha) \qquad (\rho \in \{0, 1\}),
+\end{equation}
+where $S_0(\alpha) := \sum_{m \in \Z} \operatorname{sech}(m\alpha) = \frac{\pi}{\alpha}\sum_{n \in \Z} \operatorname{sech}(\pi^2 n / \alpha)$ and $S_1(\alpha) := \sum_{m \in \Z} \operatorname{sech}((m + \frac{1}{2})\alpha) = \frac{\pi}{\alpha}\sum_{n \in \Z} (-1)^n \operatorname{sech}(\pi^2 n / \alpha)$ satisfy $S_1(\alpha) < \frac{\pi}{\alpha} < S_0(\alpha)$ strictly for every $\alpha > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} Because $G(q^{\otimes d}, K^{\otimes d}) = G(q, K)^{\otimes d}$ has eigenvalues $\{\prod_{r=1}^d \sigma_{j_r}^2 : j_1, \dots, j_d \in [m]\}$ with $\sigma_1^2 = 1 \ge \sigma_2^2 \ge \dots \ge \sigma_m^2$, the second-largest eigenvalue of the tensor product is $1^{d-1}\cdot \sigma_2^2 = \eta_{\chi^2}(q, K)$.
+
+\textbf{(b)} \emph{Upper bound:} Choose $(i^*, k^*)$ attaining $C(K_{i^*}, K_{k^*}) = C_{\max}(K)$ and let $p := K_{i^*}$, $q := K_{k^*}$. For any $t \in (0, 1)$ and any output tuple $\mathbf{j} \in S^d$, weighted AM--GM gives $(1 - t)p_{\mathbf{j}} + t q_{\mathbf{j}} \ge p_{\mathbf{j}}^{1-t} q_{\mathbf{j}}^t$, so
+\[
+1 - \eta_{\chi^2}(K^{\otimes d}) \;\le\; 1 - \eta_{\chi^2}(p^{\otimes d}, q^{\otimes d}) \;\le\; H_{p^{\otimes d}, q^{\otimes d}}(t) = \sum_{\mathbf{j} \in S^d} \frac{p_{\mathbf{j}} q_{\mathbf{j}}}{(1-t)p_{\mathbf{j}} + t q_{\mathbf{j}}} \;\le\; \sum_{\mathbf{j} \in S^d} p_{\mathbf{j}}^t q_{\mathbf{j}}^{1-t} = \psi_{p,q}(t)^d.
+\]
+Taking the infimum over $t \in (0, 1)$ (and noting $\psi_{p,q}$ is continuous on $[0, 1]$) gives $1 - \eta_{\chi^2}(K^{\otimes d}) \le e^{-d C_{\max}(K)}$.
+
+\emph{Lower bound:} By Theorem~\ref{thm:sandwich}(b), $1 - \eta_{\chi^2}(K^{\otimes d}) \ge 1 - \eta_{\TV}(K^{\otimes d}) = \min_{\mathbf{i}, \mathbf{k} \in [m]^d} (1 - \TV(K_{\mathbf{i}}, K_{\mathbf{k}}))$. Fix \emph{any} input pair $(\mathbf{i}, \mathbf{k}) \in [m]^d \times [m]^d$, set $P := K_{\mathbf{i}} = \bigotimes_{r=1}^d K_{i_r}$, $Q := K_{\mathbf{k}} = \bigotimes_{r=1}^d K_{k_r}$, and $S_{\mathbf{i},\mathbf{k}} := \prod_{r=1}^d S_{i_r, k_r} \neq \emptyset$. Let $\psi(t) := \prod_{r=1}^d \psi_{K_{i_r}, K_{k_r}}(t)$ attain its minimum on $[0, 1]$ at $t^* \in [0, 1]$. Crucially,
+\[
+\psi(t^*) = \prod_{r=1}^d \psi_{K_{i_r}, K_{k_r}}(t^*) \;\ge\; \prod_{r=1}^d \inf_{s \in [0, 1]} \psi_{K_{i_r}, K_{k_r}}(s) = \prod_{r=1}^d e^{-C(K_{i_r}, K_{k_r})} \;\ge\; e^{-d\, C_{\max}(K)}.
+\]
+Define the tilted product probability measure $R(\mathbf{j}) := P(\mathbf{j})^{t^*} Q(\mathbf{j})^{1 - t^*} / \psi(t^*)$ on $S_{\mathbf{i},\mathbf{k}}$, and let $L := \sum_{r=1}^d L_r$ with independent summands $L_r := \log(K_{i_r, Y_r} / K_{k_r, Y_r})$ under $Y \sim R$. Since each $|L_r| \le \sqrt{V_{\max}(K)}$ almost surely, $\Var_R(L) = \sum_{r=1}^d \Var_{R_r}(L_r) \le d\, V_{\max}(K)$. Setting $\mu := \E_R[L] = \psi'(t^*)/\psi(t^*)$ and $\tau := \sqrt{2 d V_{\max}(K)}$, Chebyshev's inequality ensures $R(|L - \mu| \le \tau) \ge 1/2$.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item If $t^* \in (0, 1)$, then $\mu = 0$. On the event $E := \{|L| \le \tau\}$, we have
+$\min(P(\mathbf{j}), Q(\mathbf{j})) = P(\mathbf{j})^{t^*} Q(\mathbf{j})^{1-t^*} \min(e^{(1-t^*)L}, e^{-t^* L}) \ge \psi(t^*) R(\mathbf{j}) e^{-\tau}$.
+\item If $t^* = 0$, then $\psi'(0^+) \ge 0$, so $\mu \ge 0$. On $E := \{L \ge \mu - \tau\}$ (which has $R(E) \ge 1/2$), $L \ge -\tau$, so $P(\mathbf{j}) = Q(\mathbf{j}) e^L \ge Q(\mathbf{j}) e^{-\tau}$ and hence $\min(P(\mathbf{j}), Q(\mathbf{j})) \ge Q(\mathbf{j}) e^{-\tau} = \psi(0) R(\mathbf{j}) e^{-\tau}$.
+\item If $t^* = 1$, then $\psi'(1^-) \le 0$, so $\mu \le 0$; symmetrically on $E := \{L \le \mu + \tau\}$, $\min(P(\mathbf{j}), Q(\mathbf{j})) \ge \psi(1) R(\mathbf{j}) e^{-\tau}$.
+\end{itemize}
+In all three cases, summing over $\mathbf{j} \in E$ yields
+\[
+1 - \TV(K_{\mathbf{i}}, K_{\mathbf{k}}) = \sum_{\mathbf{j} \in S_{\mathbf{i},\mathbf{k}}} \min(P(\mathbf{j}), Q(\mathbf{j})) \;\ge\; \psi(t^*)\, e^{-\tau}\, R(E) \;\ge\; \frac{1}{2}\, e^{-d\, C_{\max}(K) - \sqrt{2 d V_{\max}(K)}}.
+\]
+Since this lower bound is uniform over all $(\mathbf{i}, \mathbf{k}) \in [m]^d \times [m]^d$, taking the minimum yields \eqref{eq:cheb_sandwich}, and taking $-\frac{1}{d}\log(\cdot)$ as $d \to \infty$ gives \eqref{eq:chernoff_limit}.
+
+\textbf{(c)} For $\BSC(p)^{\otimes d}$, by binary reduction \eqref{eq:binary_red}, any pair $(\mathbf{i}, \mathbf{k}) \in \{0, 1\}^d$ differing in $h \le d$ coordinates gives a subchannel isomorphic to $\BSC(p)^{\otimes h}$ whose $\eta_{\chi^2}$ is non-decreasing in $h$ (since appending independent noisy coordinates can only increase distinguishability by data processing), so the maximum is attained at Hamming distance $h = d$, i.e., $P = (1-p, p)^{\otimes d}$ and $Q = (p, 1-p)^{\otimes d}$. Because $(P, Q)$ is exchange-symmetric (under bit-flip), Theorem~\ref{thm:sandwich}(c)(i) gives $1 - \eta_{\chi^2}(\BSC(p)^{\otimes d}) = H_{P,Q}(1/2)$. Grouping outputs by Hamming weight $k \in \{0, \dots, d\}$:
+\begin{align*}
+H_{P,Q}\!\left(\tfrac{1}{2}\right) &= \sum_{k=0}^d \binom{d}{k} \frac{2 (p(1-p))^d}{p^k(1-p)^{d-k} + p^{d-k}(1-p)^k} \\
+&= 2^{-d} \bigl(2\sqrt{p(1-p)}\bigr)^d \sum_{k=0}^d \binom{d}{k} \frac{2}{e^{(k-d/2)\alpha} + e^{-(k-d/2)\alpha}},
+\end{align*}
+which is \eqref{eq:bsc_exact}. Setting $m := k - d/2 \in \Z + \rho/2$ (for $d \equiv \rho \pmod 2$), Stirling's formula gives $\sqrt{\pi d/2}\, 2^{-d}\binom{d}{d/2 + m} \to 1$ pointwise for every fixed $m$ while remaining uniformly bounded above by a constant $C_0$ (specifically $2^{-d}\binom{d}{\lfloor d/2\rfloor} \le \sqrt{2/(\pi d)} \cdot \sqrt{\pi/2}$ for all $d \ge 1$). Since $\sum_{m \in \Z + \rho/2} \operatorname{sech}(m\alpha) < \infty$, the dominated convergence theorem yields \eqref{eq:bsc_asymp}. Finally, the Fourier transform of $x \mapsto \operatorname{sech}(\alpha x)$ is $\int_{-\infty}^\infty \operatorname{sech}(\alpha x) e^{-2\pi i \xi x}\, dx = \frac{\pi}{\alpha}\operatorname{sech}(\pi^2 \xi / \alpha)$; Poisson summation on $\Z$ and $\Z + \frac{1}{2}$ gives the dual series $S_0(\alpha) = \frac{\pi}{\alpha}\sum_{n \in \Z} \operatorname{sech}(\pi^2 n / \alpha) > \frac{\pi}{\alpha}$ and $S_1(\alpha) = \frac{\pi}{\alpha}\sum_{n \in \Z} (-1)^n \operatorname{sech}(\pi^2 n / \alpha) < \frac{\pi}{\alpha}$ (an alternating strictly decreasing series in $|n|$).
+\end{proof}
+
+\section{Computational Verification and Benchmark Tables}
+\label{sec:numerics}
+
+All four theorems were verified programmatically using \texttt{scripts/verify\_all.py} and the automated test suite \texttt{tests/test\_sdpi\_bhattacharyya.py} ($4/4$ test modules passing). Key numerical benchmarks are summarized below and visualized in Figures~\ref{fig:fig1} and~\ref{fig:fig2}.
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \textbf{Theorem~\ref{thm:laplacian} ($480$ random channels across $m \in \{2,3,4,6\}$, $n \in \{2,3,5,7\}$):} Exact splitting error $\| (I_m - G) - (\widetilde{\calL}_{\BC} + \widetilde{\calL}_{\mathrm{Var}}) \|_\infty \le 4.72 \times 10^{-16}$; zero Weyl spectral violations ($\le 1.33 \times 10^{-15}$); zero trace-bound violations ($0.0$). On the lazy cycle $W_{20}$, $\|\widetilde{\calL}_{\mathrm{Var}}(u)\|_\infty = 0.0$ and $\lambda_2(\widetilde{\calL}_{\BC}(u)) = 0.02447174 = \sin^2(\pi/20)$ identically (a $20.0\times$ improvement over unnormalized $\calL_{\BC}(u) = 0.00122359$). On $\Z_{12}$ with asymmetric four-point support $c = (0.4, 0.3, 0.2, 0.1)$ on $\{0, 1, 2, 5\}$, the Fourier--Bhattacharyya inequality \eqref{eq:fourier} holds across all $11$ non-trivial characters with minimum strict margin $1.38 \times 10^{-3}$.
+\item \textbf{Theorem~\ref{thm:binary} ($200$ random binary channels + $7$ canonical phase/saturation benchmarks):} Posterior-covariance identities \eqref{eq:Hpost}--\eqref{eq:varslack} matched direct formulas to max errors $7.77 \times 10^{-16}$ ($H$), $8.88 \times 10^{-16}$ ($H'$), $2.13 \times 10^{-14}$ ($H''$), and $3.87 \times 10^{-15}$ (variance slack). Table~\ref{tab:phases} confirms exact saturation on $Z_{0.3}$, a 3-output generalized Z-channel, $\BAC(0.85, 0.25)$, and a 4-output two-ratio channel, while $\BEC(0.4)$, a non-proportional reverse-Z channel, and a 3-ratio full-support channel all exhibit strictly positive Bhattacharyya slack.
+\item \textbf{Theorem~\ref{thm:sandwich} ($150$ random multi-input channels + canonical benchmarks):} Zero violations of the sandwich \eqref{eq:sandwich} ($0.0$) and zero instances of multi-input priors exceeding binary reduction ($0.0$). On $Z_\epsilon$ at $\epsilon = 10^{-4}$, $\eta_{\chi^2}/\LC = 1.99990000 = 2 - \epsilon$. Table~\ref{tab:benchmarks} compares all local and global contraction functionals across six canonical channels.
+\item \textbf{Theorem~\ref{thm:chernoff} (Tensor powers and parity $\operatorname{sech}$-lattice law):} On an asymmetric $3 \times 3$ channel ($C_{\max} = 0.256543$), product-prior invariance held to $1.11 \times 10^{-16}$ ($d=2$) and $2.78 \times 10^{-16}$ ($d=3$), and the finite-$d$ Chebyshev sandwich \eqref{eq:cheb_sandwich} held strictly for all $d = 1, \dots, 7$. For $\BSC(0.10)^{\otimes d}$ at $d = 500$ (even) and $d = 501$ (odd), the scaled deficits $1.491056$ and $1.362758$ matched the exact parity limits $S_0(\alpha) = 1.494572$ and $S_1(\alpha) = 1.366463$ within $0.24\%$ and $0.27\%$, respectively (Figure~\ref{fig:fig2}(b)).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Verification of the four-regime phase classification and three-class Bhattacharyya saturation rigidity (Theorem~\ref{thm:binary}).}
+\label{tab:phases}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Channel $(p, q)$ & Regime & $y^*$ & $\eta_{\chi^2}(p, q)$ & $1 - \BC^2$ & Slack & $\Delta_0,\; \Delta_1$ \\
+\midrule
+$\BEC(0.4)$ & Flat $\BEC$ & any ($0.5$) & $0.600000$ & $0.840000$ & $2.40\times 10^{-1}$ & $0.00,\; 0.00$ \\
+$Z_{0.3}$ & Phase~I (Left Z) & $0^+$ & $0.300000$ & $0.300000$ & $0$ ($<10^{-15}$) & $-0.21,\; +0.43$ \\
+Gen-$Z$ (3 outputs) & Phase~I (Left Z) & $0^+$ & $0.300000$ & $0.300000$ & $0$ ($<10^{-15}$) & $-0.21,\; +0.43$ \\
+Non-prop.\ Rev-$Z$ & Phase~II (Right Z) & $1^-$ & $0.300000$ & $0.301139$ & $1.14\times 10^{-3}$ & $+0.44,\; -0.21$ \\
+$\BAC(0.85, 0.25)$ & Phase~III (Interior) & $0.451941$ & $0.365767$ & $0.365767$ & $0$ ($<10^{-15}$) & $+2.82,\; +1.92$ \\
+Two-Ratio (4 outputs) & Phase~III (Interior) & $0.442091$ & $0.329862$ & $0.329862$ & $0$ ($0.0$) & $+2.52,\; +1.58$ \\
+Three-Ratio (3 outputs) & Phase~III (Interior) & $0.487626$ & $0.270356$ & $0.281500$ & $1.11\times 10^{-2}$ & $+1.95,\; +1.68$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of uniform-prior spectral bounds (Theorem~\ref{thm:laplacian}) and global contraction bounds (Theorem~\ref{thm:sandwich}) across canonical channels.}
+\label{tab:benchmarks}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Channel $K$ & $\eta_{\chi^2}(u, K)$ & $1 - \lambda_2(\widetilde{\calL}_{\BC}(u))$ & $\LC_{\max}(K)$ & $\eta_{\chi^2}(K)$ & $1 - \BC_{\min}^2$ & $\eta_{\TV}(K)$ \\
+\midrule
+$\BSC(0.45)$ & $0.010000$ & $0.010000$ & $0.010000$ & $0.010000$ & $0.010000$ & $0.100000$ \\
+$\BSC(0.20)$ & $0.360000$ & $0.360000$ & $0.360000$ & $0.360000$ & $0.360000$ & $0.600000$ \\
+$\BEC(0.80)$ & $0.200000$ & $0.200000$ & $0.200000$ & $0.200000$ & $0.360000$ & $0.200000$ \\
+$Z(0.05)$ & $0.025641$ & $0.025641$ & $0.025641$ & $0.050000$ & $0.050000$ & $0.050000$ \\
+$\mathrm{SC}_4(0.30)$ & $0.360000$ & $0.468340$ & $0.450000$ & $0.450000$ & $0.468340$ & $0.600000$ \\
+$W_8$ (lazy cycle) & $0.853553$ & $0.853553$ & $1.000000$ & $1.000000$ & $1.000000$ & $1.000000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_laplacian_and_trichotomy.pdf}
+\caption{\textbf{(a)} Spectral contraction gap $1 - \eta_{\chi^2}(u, W_m) = \sin^2(\pi/m)$ on the lazy cycle walk $W_m$ ($\eta_{\TV} = 1$): support-normalized $\widetilde{\calL}_{\BC}(u)$ is exact for every $m$ (zero volatility), whereas unnormalized $\calL_{\BC}(u)$ loses a factor of $m$. \textbf{(b)} Harmonic overlap risk $H_{p,q}(y)$ illustrating the flat $\BEC$ regime, left-boundary Z-regime (Phase~I), interior two-ratio saturation ($\BAC$), and strict Bhattacharyya slack on a 3-ratio channel.}
+\label{fig:fig1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_sandwich_and_chernoff.pdf}
+\caption{\textbf{(a)} Universal factor-of-2 Le Cam sandwich across $300$ random sparse channels: every channel lies between $\eta_{\chi^2} = \LC$ (exact on all exchange-symmetric channels) and the sharp Z-channel envelope $\eta = 2\LC/(1+\LC)$ with slope $2$ at the origin. \textbf{(b)} Exact parity-resolved $\operatorname{sech}$-lattice prefactor convergence for $\BSC(0.10)^{\otimes d}$: even and odd tensor powers converge to distinct limits $S_0(\alpha) = 1.4946 > \pi/\alpha > S_1(\alpha) = 1.3665$.}
+\label{fig:fig2}
+\end{figure}
+
+\section{Discussion and Open Directions}
+\label{sec:discussion}
+
+We have established a unified geometric and spectral theory of Pearson $\chi^2$ strong data-processing inequalities linking local multi-input contraction spectra, binary harmonic-risk calculus, closed-form Le Cam approximations, and tensor-power Chernoff amplification. Two natural open directions emerge directly from our framework:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Quantum Petz--Bhattacharyya Laplacian splitting.} Does the operator splitting $I_m - G(q, K) = \widetilde{\calL}_{\BC}(q) + \widetilde{\calL}_{\mathrm{Var}}(q)$ admit a non-commutative generalization for quantum CPTP maps $\Phi$ using Uhlmann fidelity $F(\Phi(\rho_i), \Phi(\rho_k))^2$ and the Petz recovery channel?
+\item \textbf{Parity-resolved prefactors for asymmetric channels.} Theorem~\ref{thm:chernoff}(c) reveals sharp even/odd $\operatorname{sech}$-lattice oscillations on $\BSC(p)^{\otimes d}$; extending the Bahadur--Rao prefactor analysis to non-lattice and asymmetric channels in Phase~III via the tilted harmonic-risk saddle point remains an appealing problem.
+\end{enumerate}
+
+\section*{Reproducibility and Open-Source Code}
+All numerical experiments, tables, figures, and automated verification tests ($4/4$ pytest modules) are openly archived under the MIT license at \url{https://github.com/lluiseriksson/sdpi-bhattacharyya-laplacian}.
+
+\begin{thebibliography}{9}
+
+\bibitem{AhlswedeGacs1976}
+R.~Ahlswede and P.~G\'acs,
+Spreading of sets in product spaces and hypercontraction of the Markov operator,
+\emph{Ann. Probab.} \textbf{4} (1976), 925--939.
+
+\bibitem{Anantharam2013}
+V.~Anantharam, A.~Gohari, S.~Kamath, and C.~Nair,
+On maximal correlation, hypercontractivity, and the data processing inequality studied by Erkip and Cover,
+arXiv:1304.6133 (2013).
+
+\bibitem{Chernoff1952}
+H.~Chernoff,
+A measure of asymptotic efficiency for tests of a hypothesis based on the sum of observations,
+\emph{Ann. Math. Statist.} \textbf{23} (1952), 493--507.
+
+\bibitem{CohenKempermanZbaganu1998}
+J.~E. Cohen, J.~H.~B. Kemperman, and G.~Zb\u{a}ganu,
+\emph{Comparisons of Stochastic Matrices with Applications in Information Theory, Statistics, Economics and Population Sciences},
+Birkh\"auser, Boston, 1998.
+
+\bibitem{Dobrushin1956}
+R.~L. Dobrushin,
+Central limit theorem for nonstationary Markov chains.~I,
+\emph{Theory Probab. Appl.} \textbf{1} (1956), 65--80.
+
+\bibitem{MakurPolyanskiy2018}
+A.~Makur and Y.~Polyanskiy,
+Comparison of channels: Criteria for domination by a symmetric channel,
+\emph{IEEE Trans. Inform. Theory} \textbf{64} (2018), 5704--5725.
+
+\bibitem{OrdentlichPolyanskiy2022}
+O.~Ordentlich and Y.~Polyanskiy,
+Strong data processing inequality for $f$-divergences: Reduction to binary inputs,
+\emph{IEEE Trans. Inform. Theory} \textbf{68} (2022), 7726--7737.
+
+\bibitem{PolyanskiyWu2017}
+Y.~Polyanskiy and Y.~Wu,
+Strong data-processing inequalities for channels and Bayesian networks,
+in \emph{Convexity and Concentration}, IMA Vol.\ Math.\ Appl.\ \textbf{161}, Springer, New York, 2017, pp.~211--249.
+
+\bibitem{Raginsky2016}
+M.~Raginsky,
+Strong data processing inequalities and $\Phi$-Sobolev inequalities for discrete channels,
+\emph{IEEE Trans. Inform. Theory} \textbf{62} (2016), 3355--3389.
+
+\end{thebibliography}
+
+\end{document}
