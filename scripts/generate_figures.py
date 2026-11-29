@@ -148,8 +148,8 @@ def make_fig2() -> None:
 
     ax2.plot(ds_even, y_even, "o-", ms=3.5, lw=1.4, color="#1f77b4", label=r"Even $d$: scaled $1 - \eta_{\chi^2}(\mathrm{BSC}(0.1)^{\otimes d})$")
     ax2.plot(ds_odd, y_odd, "s-", ms=3.5, lw=1.4, color="#d62728", label=r"Odd $d$: scaled $1 - \eta_{\chi^2}(\mathrm{BSC}(0.1)^{\otimes d})$")
-    ax2.axhline(s_even, color="#1f77b4", ls="--", lw=1.2, label=rf"$S_{{\mathrm{{even}}}}(\alpha) = {s_even:.4f}$")
-    ax2.axhline(s_odd, color="#d62728", ls="--", lw=1.2, label=rf"$S_{{\mathrm{{odd}}}}(\alpha) = {s_odd:.4f}$")
+    ax2.axhline(s_even, color="#1f77b4", ls="--", lw=1.2, label=rf"$S_0(\alpha) = {s_even:.4f}$")
+    ax2.axhline(s_odd, color="#d62728", ls="--", lw=1.2, label=rf"$S_1(\alpha) = {s_odd:.4f}$")
     ax2.axhline(pi / alpha, color="#444444", ls=":", lw=1.2, label=rf"Continuum $\pi/\alpha = {pi/alpha:.4f}$")
 
     ax2.set_xlabel(r"Tensor power $d$")
